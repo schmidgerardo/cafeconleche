@@ -1,0 +1,34 @@
+PARCHE: ASISTENTE DE LA PÁGINA PRINCIPAL + GEMINI
+
+SUBIR (conservando rutas, reemplazando):
+  api.php
+  crm/gemini.php
+  crm/test_gemini.php
+  crm/enviar_respuesta.php
+  config.local.sample.php   (solo es la plantilla, no contiene claves)
+
+BORRAR del servidor:
+  crm/chat_ia.php           (ya no se usa; el asistente de la web usa api.php)
+
+NO REEMPLAZAR:
+  config.local.php  y  crm/credenciales.php   (tienen tus datos y tu clave)
+
+NO SE SUBE AL SERVIDOR:
+  NO-SUBIR_relay-cloudflare/   (se pega en Cloudflare solo si el diagnóstico lo pide)
+
+QUÉ CAMBIÓ
+  - api.php (acción chat_asistente) ahora usa crm/gemini.php. Antes tenía su propio cURL, con el modelo
+    gemini-2.5-flash (retirado por Google: da 404) y sin reintentos ni relé.
+  - La clave se lee de crm/credenciales.php o, si no está ahí, de config.local.php.
+  - Si Gemini falla, la causa real se guarda y se ve en crm/test_gemini.php → «Ver último error del asistente web».
+  - Modelos 1.5 / 2.0 / 2.5 que queden en la configuración se ignoran automáticamente.
+
+PRUEBA
+  1) Abre crm/test_gemini.php (con sesión de admin) → «Enviar a Gemini».
+  2) Escribe en el asistente de la página principal y luego pulsa «Ver último error del asistente web».
+
+SI EL ASISTENTE DICE «aún no tiene configurada su API Key de Gemini»
+  Agrega estas líneas dentro del return [...] de config.local.php (en el servidor), antes del «];»:
+      'gemini_api_key' => 'TU_CLAVE_AQUI',
+      'gemini_model'   => 'gemini-3.8-flash',
+  Funciona tanto con el api.php anterior como con este parche.

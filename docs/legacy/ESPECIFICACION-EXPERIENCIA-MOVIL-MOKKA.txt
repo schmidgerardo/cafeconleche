@@ -1,0 +1,61 @@
+MOKKA CAFÉ — ACTUALIZACIÓN DE EXPERIENCIA MÓVIL
+
+Incluye:
+- Barra inferior fija de cuatro destinos: Inicio, Menú, Pedidos y Asistente.
+- Apariencia translúcida cálida con blur, saturación, borde claro y sombra suave.
+- Safe areas de iOS para evitar la zona del indicador Home.
+- Estado activo visible y contador de artículos del carrito.
+- Inicio y Menú desplazan a las secciones reales de la web.
+- Pedidos abre el carrito existente; desde allí se continúa por el flujo de pedido ya implementado.
+- Asistente abre el panel de consultas IA que obtiene el catálogo desde MySQL.
+- En móvil se oculta el botón flotante duplicado del asistente y el carrito se desplaza por encima de la barra.
+- En pantallas pequeñas, las tarjetas se compactan en dos columnas; descripción e ingredientes se mantienen en la ficha/modal del producto para conservar una cuadrícula limpia.
+- El modal de detalle ya existente conserva imagen, descripción, ingredientes/características y precio.
+- En escritorio se conserva la navegación original; la barra inferior se activa solo hasta 760px.
+
+NOMBRE DEL PATRÓN VISUAL
+Bottom Navigation Bar / Bottom Tab Bar (barra de navegación inferior).
+En esta implementación: Floating Translucent Bottom Tab Bar con tratamiento Soft UI / Warm Minimalism y efecto Frosted Glass.
+No es una réplica exacta de Apple Liquid Glass. El desenfoque y la transparencia son una inspiración visual, adaptada a la paleta Mokka.
+
+PALETA
+- Crema cálido #FBF5E9
+- Marfil #FFFDF8
+- Espresso #38271F
+- Caramelo #D79A35
+- Naranja miel #F3A12D
+- Líneas y bordes en marrón con baja opacidad
+
+PUBLICACIÓN
+1. Realiza copia de seguridad de htdocs y exporta la base MySQL.
+2. Sube el contenido del ZIP a htdocs, manteniendo carpetas.
+3. No sobrescribas config.local.php ni crm/credenciales.php existentes.
+4. Prueba en Safari iPhone y Chrome Android:
+   - Inicio desplaza al inicio.
+   - Menú desplaza al catálogo.
+   - Pedidos abre el carrito y permite continuar al asistente.
+   - Asistente abre el panel de consulta.
+   - El contador de carrito se actualiza.
+   - El modal de producto muestra características completas.
+5. Si el navegador conserva CSS antiguo, recarga sin caché o incrementa la versión de los archivos CSS/JS.
+
+
+ACTUALIZACIÓN PREMIUM · ONBOARDING DE BIENVENIDA
+
+Se incorporó una pantalla de bienvenida móvil de marca:
+- Fotografía real incluida en el proyecto: assets/img/cappuccino.jpg.
+- Logotipo Mokka Café y ubicación/identidad Barinas.
+- Mensaje: “Tu momento empieza aquí.”
+- CTA “Descubrir Mokka”.
+- Capa oscura degradada para legibilidad del texto sobre fotografía.
+- Respeta las áreas seguras de iOS y las preferencias de movimiento reducido.
+- Se muestra una vez por pestaña/sesión mediante sessionStorage; no vuelve a bloquear la navegación después de pulsar el CTA.
+- El CTA cierra el onboarding y lleva al catálogo.
+- En escritorio no se muestra el onboarding; se conserva la portada web existente.
+- La navegación Inicio vuelve arriba y Menú desplaza al catálogo.
+- Se actualizó theme-color para que el navegador acompañe el tono espresso.
+
+Identidad aplicada:
+- Editorial cálida: fotografía de café protagonista, serif elegante para el mensaje y Poppins para interfaz.
+- Paleta: crema, marfil, espresso, caramelo y miel.
+- No se añadieron descuentos ficticios ni información comercial nueva.

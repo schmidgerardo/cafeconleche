@@ -1,0 +1,22 @@
+MOKKA CAFÉ — INTEGRACIÓN DE CATÁLOGO, CHATBOT Y CRM
+
+Este paquete parte del catálogo Mokka Café InfinityFree v2.
+Una sola fuente de verdad:
+- productos/categorías/promociones: tablas MySQL existentes.
+- tienda, fichas y modal: leen esas tablas.
+- asistente IA: consulta esas tablas en tiempo real.
+- pedidos web/chatbot/CRM: tabla pedidos existente.
+- conversaciones IA: tablas separadas solo para historial de mensajes.
+
+No se crean productos duplicados ni un segundo catálogo.
+Antes de publicar:
+1. Respaldar htdocs y exportar MySQL.
+2. No reemplazar config.local.php ni crm/credenciales.php.
+3. Añadir gemini_api_key en config.local.php. No pegarla en index.php ni compartirla.
+4. Subir el ZIP directamente a htdocs conservando rutas.
+5. Verificar el endpoint api.php?action=menu y hacer una consulta al nuevo botón flotante «Consultar».
+6. Confirmar un pedido de prueba y revisar CRM > Pedidos web/chatbot.
+7. Revisar CRM > Conversaciones IA para consultar el historial.
+8. Cambiar la contraseña administrativa inicial si aún no se ha cambiado.
+
+El asistente no registra una venta por sí mismo; el botón «Pedir con el asistente» mantiene el flujo de pedido validado en servidor.

@@ -1,0 +1,40 @@
+MOKKA CAFÉ — ACTUALIZACIÓN DE EXPERIENCIA DIGITAL
+Fecha: 1 de noviembre de 2026
+
+DIRECCIÓN DE DISEÑO
+- Interfaz de cafetería inmersiva y mobile-first inspirada en las referencias visuales compartidas.
+- Capas Glassmorphism y Gradient Mesh con profundidad moderada, transparencias y desenfoque controlado.
+- Minimalismo moderno: tipografía de sistema SF Pro mediante -apple-system en dispositivos Apple, con Segoe UI/Roboto/Arial como alternativas. No se descargan ni redistribuyen fuentes propietarias.
+- Eliminados los archivos gráficos del logo de los encabezados, portada, ficha y pie de página hasta que se entregue la nueva identidad. Se conserva únicamente el nombre comercial como texto. No se carga el favicon anterior.
+- Eliminada la iconografía emoji genérica de los controles principales; se utilizan trazos SVG sencillos y etiquetas textuales.
+
+EXPERIENCIA DE USUARIO
+- Portada editorial con fotografía, propuesta de valor y CTA de pedido.
+- Navegación de categorías persistente y búsqueda instantánea de productos/promociones, sin recargas.
+- Tarjetas simplificadas con fotografía, descripción, ingredientes y lectura de precios USD/BCV.
+- Modal de detalle ampliado, con foco accesible y acción directa para añadir al pedido o consultar por WhatsApp.
+- Carrito y checkout con estados, jerarquía de pago y mensajes más claros.
+- Asistente conversacional y ventanas de pago con controles coherentes con el sistema visual.
+- CRM y panel administrativo unificados tipográficamente y con navegación de menor ruido visual.
+
+ARCHIVOS PRINCIPALES
+- index.php: estructura de portada, navegación, descubrimiento, catálogo, ficha y checkout.
+- assets/css/style.css: sistema visual completo de la tienda.
+- assets/css/chatbot.css y assets/css/pago.css: asistente y pago.
+- assets/js/app.js: búsqueda instantánea y mensajes del flujo de compra.
+- assets/js/chatbot.js: controles de asistente con etiquetas textuales y sin emojis decorativos.
+- assets/css/admin-theme.css, crm/style.css, crm/*.php, admin.php, lib/admin_ui.php: consistencia en CRM y administración.
+
+COMPATIBILIDAD
+No se añadió Node.js, Docker, build step, CDN de fuentes ni librerías obligatorias nuevas. El sitio conserva PHP, HTML, CSS y JavaScript existentes y su integración actual con MySQL/InfinityFree.
+
+PUBLICACIÓN
+1. Haz copia de seguridad del sitio activo.
+2. Sube los archivos del ZIP respetando rutas y carpetas.
+3. Conserva en el servidor config.local.php y las credenciales privadas. No las reemplaces con archivos de muestra.
+4. Conserva la base de datos de producción. Esta actualización no requiere migraciones de esquema.
+5. Limpia la caché del navegador y verifica búsqueda, categorías, modales, carrito, pagos, chatbot, CRM y panel.
+6. Cuando se apruebe el nuevo logo, vuelve a incorporar el archivo gráfico y define un favicon actualizado.
+
+VERIFICACIÓN EN ESTE ENTORNO
+La revisión estática de sintaxis PHP/JavaScript se ejecutará antes de empaquetar. Las pruebas que requieren MySQL remoto, pdo_sqlite o credenciales de servicios externos no se consideran pruebas de producción y deben verificarse en el hosting.

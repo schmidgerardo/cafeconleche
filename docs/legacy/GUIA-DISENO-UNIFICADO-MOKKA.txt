@@ -1,0 +1,53 @@
+MOKKA CAFÉ — PREMIUM LIQUID EXPERIENCE UNIFICADA
+Actualización integral de interfaz · 1 de noviembre de 2026
+
+OBJETIVO
+Unificar la experiencia visual de la tienda, bienvenida, catálogo, ficha de producto,
+carrito, asistente conversacional, administración y CRM bajo un mismo lenguaje visual.
+No se modifica el esquema de base de datos ni se crean catálogos paralelos.
+
+DIRECCIÓN DE DISEÑO
+- Minimalismo premium inspirado en la claridad de las interfaces Apple.
+- Liquid Glass/Frosted Glass para navegación, cabeceras y paneles flotantes.
+- Editorial gastronómico para portada y fichas de producto.
+- Neumorfismo ligero únicamente en elevaciones y estados táctiles.
+- Paleta compartida: crema #FBF6EC, marfil #FFFDF8, espresso #34231B,
+  caramelo #C99543 y miel #EDB85F.
+- Tipografía de sistema para una lectura rápida; se mantiene Playfair Display
+  donde ya se utiliza como acento editorial.
+- Bordes de 18–24 px, sombras difusas, transparencias moderadas y foco accesible.
+
+EXPERIENCIA DEL CLIENTE
+1. Onboarding de bienvenida con fotografía de café, identidad Mokka y CTA “Descubrir Mokka”.
+2. Portada con el mismo tono crema/espresso y jerarquía editorial.
+3. Navegación inferior móvil: Inicio, Menú, Pedidos y Asistente.
+4. Catálogo de dos columnas en móvil, tarjetas limpias y fotografía protagonista.
+5. Ficha modal con imagen grande, descripción, características, precio y acción de pedido.
+6. Carrito y asistente con los mismos botones, radios, colores y superficies translúcidas.
+7. El asistente consulta el catálogo integrado existente; no se crea una base de productos nueva.
+
+EXPERIENCIA OPERATIVA
+- El panel admin y las páginas CRM adoptan el mismo lenguaje de tarjetas, formularios,
+  navegación, tablas y estados.
+- Se conserva la conexión actual a MySQL, los endpoints PHP, el catálogo y los pedidos.
+- No se reemplazan credenciales ni archivos de configuración privados.
+- No se introducen Node, Docker ni pasos de compilación.
+
+ARCHIVOS NUEVOS
+- assets/css/mokka-unified.css: sistema visual compartido para la tienda y admin.
+- crm/unified-theme.css: aplicación del mismo sistema visual al CRM.
+- Este documento: guía de publicación y control de cambios.
+
+PUBLICACIÓN EN INFINITYFREE
+1. Descargar y guardar una copia de seguridad completa de htdocs.
+2. Extraer este ZIP y subir sus archivos conservando la estructura de carpetas.
+3. No reemplazar config.php/config.local.php del servidor ni las credenciales privadas.
+4. No borrar ni recrear la base de datos MySQL.
+5. Limpiar caché del navegador y comprobar tienda, búsqueda, categorías, modal,
+   carrito, tasa BCV, asistente, panel admin y CRM.
+6. Probar también en Safari iPhone y Chrome Android.
+
+ALCANCE DE VALIDACIÓN
+Esta entrega es una actualización de interfaz y empaquetado sobre el proyecto PHP existente.
+La conexión a MySQL, los servicios externos, WhatsApp/Instagram y el despliegue real
+deben comprobarse en el hosting con las credenciales y datos de producción.

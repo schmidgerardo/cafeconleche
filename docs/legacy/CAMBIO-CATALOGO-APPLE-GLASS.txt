@@ -1,0 +1,24 @@
+ACTUALIZACIÓN DEL CATÁLOGO — MOKKA CAFÉ
+
+CAMBIO PRINCIPAL
+- Las tarjetas del menú ahora muestran únicamente fotografía, nombre, precio y un indicador de apertura discreto.
+- Las descripciones, ingredientes y características completas aparecen en la ficha de producto al seleccionar una tarjeta.
+- Se aplica el mismo criterio limpio a las promociones: descripción y precio anterior quedan dentro de la ficha, no en la tarjeta.
+- La tarjeta completa es interactiva y accesible por teclado (Enter/Espacio).
+- Las tarjetas sin fotografía usan un estado visual intencional y compacto.
+- La cuadrícula alinea cada tarjeta desde arriba; una descripción extensa ya no estira todas las tarjetas de la fila.
+
+DATOS Y FUNCIONES
+- No se borran descripciones ni ingredientes de la base de datos.
+- Se conserva el modal de producto, sus precios USD/BCV, las consultas por WhatsApp y la acción para añadir al pedido.
+- No se requiere migración de base de datos.
+- No se agregaron dependencias ni procesos de Node.js.
+
+PUBLICACIÓN
+Sube y reemplaza los archivos del paquete manteniendo la estructura de carpetas. Conserva en el hosting los archivos privados de configuración, las credenciales del CRM, la base de datos y las fotografías cargadas por el administrador. Tras publicar, realiza una recarga forzada del navegador (Ctrl+F5) y prueba una tarjeta con foto, una sin foto, un producto con consulta de precio y una promoción.
+
+VERIFICACIÓN ESTÁTICA
+- 27 archivos PHP: sintaxis correcta.
+- Archivos JavaScript: comprobación de sintaxis correcta.
+- Hojas CSS: análisis sintáctico correcto.
+- No se ha realizado una prueba de extremo a extremo contra la base de datos de producción.
