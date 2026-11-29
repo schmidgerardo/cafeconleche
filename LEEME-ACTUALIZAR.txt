@@ -1,0 +1,7 @@
+Mokka Cafe - modal de producto
+
+1. Extrae este ZIP dentro de htdocs.
+2. No sustituyas config.local.php, crm/credenciales.php ni uploads.
+3. Recarga con Ctrl+F5.
+
+La ficha del producto cabe en la pantalla, la foto es cuadrada y ya no lleva la franja de Mokka Cafe. Abajo quedan el menos, la cantidad, el mas y el boton de anadir.
