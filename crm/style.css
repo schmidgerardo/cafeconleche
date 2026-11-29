@@ -1,0 +1,40 @@
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;margin:20px;background:#fefefe;color:#222;max-width:820px}
+h1{color:#333;margin-bottom:6px}
+h2{color:#444;font-size:20px;margin:18px 0 10px}
+a{color:#3b5998}
+.link-ok{color:green}
+
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;padding-bottom:12px;border-bottom:1px solid #e5e5e5}
+.nav a{padding:7px 14px;border-radius:20px;background:#f2f2f2;text-decoration:none;color:#333;font-size:14px}
+.nav a.on{background:#3b5998;color:#fff}
+
+.mensaje{background:#f2f2f2;border-radius:6px;margin-bottom:20px;padding:12px}
+.mensaje p{margin:6px 0}
+.respuesta-form textarea{width:100%;min-height:60px;margin:6px 0;padding:8px;box-sizing:border-box}
+.btn-link{margin-left:10px;font-size:13px}
+
+button{background-color:#3b5998;color:#fff;border:none;padding:8px 18px;border-radius:4px;cursor:pointer;margin-top:6px}
+button:hover{background-color:#2d4373}
+
+.filtros a{display:inline-block;padding:5px 12px;margin-right:6px;border-radius:14px;background:#eee;text-decoration:none;color:#333;font-size:13px}
+.filtros a.on{background:#3b5998;color:#fff}
+
+.pedido-head{display:flex;justify-content:space-between;align-items:center}
+.estado{padding:2px 10px;border-radius:10px;font-size:12px;font-weight:700}
+.estado.pendiente{background:#fff3cd;color:#8a6d00}
+.estado.completado{background:#d4f5df;color:#17803d}
+.estado.cancelado{background:#fde0dd;color:#b42318}
+.items{margin:8px 0 8px 18px;padding:0}
+.items em{color:#8a6d00;font-size:13px}
+.meta{color:#777;font-size:12px}
+.estado-form button{margin-right:6px;font-size:13px;padding:6px 12px}
+
+.orden-form{display:flex;flex-direction:column;gap:10px}
+.orden-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.orden-form input,.orden-form select{padding:8px;border:1px solid #ccc;border-radius:4px;font-size:14px;font-weight:400}
+.item-row{display:grid;grid-template-columns:2fr 70px 2fr auto;gap:6px;margin-bottom:6px}
+@media(max-width:600px){.item-row{grid-template-columns:1fr 70px auto}.item-row input[type=text]{grid-column:1/-1;order:5}}
+.error{background:#fde0dd;color:#b42318;padding:10px;border-radius:6px;margin-bottom:12px}
+.success{background:#d4f5df;color:#17803d;padding:10px;border-radius:6px;margin-bottom:12px}
+
+.estado.aceptado{background:#dbeafe;color:#1d4ed8}.estado.en_preparacion{background:#ffedd5;color:#c2410c}.estado.listo{background:#f3e8ff;color:#7e22ce}.estado.entregado{background:#dcfce7;color:#15803d}

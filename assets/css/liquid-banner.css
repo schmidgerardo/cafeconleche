@@ -1,0 +1,128 @@
+/* Banner de fachada con superficie líquida (refracción), no cristal esmerilado. */
+html.mokka-motion .mokka-reveal{
+  opacity:0;transform:translateY(36px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+html.mokka-motion .mokka-reveal.is-in{opacity:1;transform:none}
+
+.mokka-liquid-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+
+.mokka-banner{
+  position:relative;isolation:isolate;display:flex;align-items:center;
+  min-height:100svh;padding:96px 7vw 72px;box-sizing:border-box;
+  background:#1a120e;color:#241910;overflow:hidden;
+}
+.mokka-banner-slides{position:absolute;inset:0;z-index:0}
+.mokka-banner-shade{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.22) 0%, rgba(0,0,0,0) 12%),
+    linear-gradient(to top, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 28%);
+}
+.mokka-banner-mark{
+  display:block;width:118px;height:122px;
+  background:rgba(255,252,248,.58);
+  -webkit-backdrop-filter:url(#mokka-liquid-filter) saturate(1.6);
+  backdrop-filter:url(#mokka-liquid-filter) saturate(1.6);
+  -webkit-mask:url("../img/logo-mokka.png") center / contain no-repeat;
+  mask:url("../img/logo-mokka.png") center / contain no-repeat;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.45));
+}
+.header-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.header .logo-img,.header .logo h1,.header .logo small{display:none!important}
+.header{background:transparent!important;border:0!important;box-shadow:none!important}
+.mokka-banner-slide{
+  position:absolute;inset:0;opacity:0;transition:opacity 1s ease;
+  background:#1a120e center 42% / cover no-repeat;
+}
+.mokka-banner-slide.is-on{opacity:1}
+.mokka-banner-dots{
+  position:absolute;left:50%;bottom:26px;z-index:2;display:flex;gap:8px;
+  transform:translateX(-50%);
+}
+.mokka-banner-dot{
+  width:7px;height:7px;padding:0;border:0;border-radius:99px;cursor:pointer;
+  background:rgba(255,255,255,.55);
+}
+.mokka-banner-dot.is-on{width:22px;background:#f4efe8}
+.mokka-banner-card{
+  position:relative;z-index:1;width:min(420px,100%);padding:28px 26px 22px;border-radius:28px;
+  background:hsl(40 33% 98% / .86);
+  -webkit-backdrop-filter:url(#mokka-liquid-filter) saturate(1.35);
+  backdrop-filter:url(#mokka-liquid-filter) saturate(1.35);
+  box-shadow:
+    inset 0 0 2px 1px rgba(255,255,255,.55),
+    inset 0 0 12px 4px rgba(255,255,255,.22),
+    inset 0 4px 16px rgba(17,17,26,.05),
+    inset 0 8px 24px rgba(17,17,26,.05),
+    0 18px 50px rgba(24,14,8,.18);
+}
+.mokka-banner-status{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;
+  font-size:13px;font-weight:600;letter-spacing:.01em;
+}
+.mokka-banner-status i{width:8px;height:8px;border-radius:50%;background:#c74735;box-shadow:0 0 0 4px rgba(199,71,53,.16)}
+.mokka-banner-status.is-open{color:#1c7a43}
+.mokka-banner-status.is-open i{background:#1f9d55;box-shadow:0 0 0 4px rgba(31,157,85,.16)}
+.mokka-banner-status.is-closed{color:#9d2c2c}
+.mokka-banner-card h2{
+  margin:0 0 8px;font-size:clamp(40px,5vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1;color:#241910;
+}
+.mokka-banner-sub{margin:0 0 22px;font-size:16px;color:#4e433b}
+.mokka-banner-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.mokka-banner-go,.mokka-banner-menu{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;
+  font:700 14px/1 system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  text-decoration:none;cursor:pointer;
+}
+.mokka-banner-go{border:0;background:#2a241e;color:#f6f1ea;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 18px rgba(20,12,8,.16)}
+.mokka-banner-menu{
+  border:0;color:#2a1c10;
+  background:rgba(255,250,244,.72);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.mokka-banner-hours{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;color:#3d342d}
+.mokka-banner-hours svg{width:16px;height:16px;flex:0 0 16px}
+.mokka-banner-hint{
+  position:absolute;left:50%;bottom:22px;z-index:1;width:28px;height:4px;margin-left:-14px;border-radius:4px;
+  background:#f0c14d;opacity:.9;
+}
+
+@supports not ((backdrop-filter:url(#mokka-liquid-filter)) or (-webkit-backdrop-filter:url(#mokka-liquid-filter))){
+  .mokka-banner-card,.mokka-banner-menu{background:rgba(255,250,244,.78)}
+}
+
+@media(min-width:761px){
+  html.mokka-motion body{padding-left:0!important;transition:padding-left .65s ease}
+  html.mokka-motion .mokka-side{opacity:0;pointer-events:none;transition:opacity .65s ease}
+  html.mokka-motion body.mokka-side-in{padding-left:232px!important}
+  html.mokka-motion body.mokka-side-in .mokka-side{opacity:1;pointer-events:auto}
+  .header{position:absolute;top:0;left:0;right:0;z-index:30;background:transparent!important}
+  .header{padding:18px 28px 0}
+  .header-inner{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%}
+  .header .logo{display:flex!important}
+  .mokka-banner{
+    width:100vw;margin-left:0;padding-left:max(280px,8vw);
+    transition:margin-left .65s ease;
+  }
+  html.mokka-motion body.mokka-side-in .mokka-banner{margin-left:-232px}
+}
+@media(max-width:760px){
+  .header{position:absolute;top:0;left:0;right:0;z-index:30;padding:14px 14px 0;background:transparent!important;backdrop-filter:none!important}
+  .header .logo{display:flex!important}
+  .header-tools .mokka-tema-head{margin-left:0}
+  .mokka-banner-mark{width:84px;height:88px}
+  .mokka-banner{min-height:100svh;padding:108px 16px 108px;align-items:center}
+  .mokka-banner-card{padding:22px 18px 16px;border-radius:24px}
+  .mokka-banner-card h2{font-size:40px}
+  .mokka-banner-actions{display:grid;grid-template-columns:1fr 1fr}
+  .mokka-banner-go,.mokka-banner-menu{width:100%}
+  .mokka-banner-hint,.mokka-banner-dots{bottom:92px}
+}
+@media(prefers-reduced-motion:reduce){
+  html.mokka-motion .mokka-reveal,html.mokka-motion .mokka-reveal.is-in{opacity:1;transform:none;transition:none}
+}
+@media(min-width:761px) and (prefers-reduced-motion:reduce){
+  html.mokka-motion body{padding-left:232px!important;transition:none}
+  html.mokka-motion .mokka-side{opacity:1;pointer-events:auto;transition:none}
+}

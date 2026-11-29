@@ -1,0 +1,123 @@
+
+/* =========================================================
+   MOKKA CAFÉ · MOBILE COMMERCE EXPERIENCE
+   Warm minimalism + soft neumorphism + translucent tab bar
+   ========================================================= */
+:root{
+  --mokka-cream:#fbf5e9;
+  --mokka-ivory:#fffdf8;
+  --mokka-espresso:#38271f;
+  --mokka-caramel:#d79a35;
+  --mokka-orange:#f3a12d;
+  --mokka-line:rgba(109,82,47,.12);
+}
+.mokka-bottom-nav{display:none}
+@media(max-width:760px){
+  html{scroll-padding-top:92px}
+  body{padding-bottom:calc(94px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#fbf5e9 0%,#fffefa 42%,#fbf8f1 100%)}
+  .header{top:0;padding:8px 0;background:rgba(255,253,248,.88);border-bottom:1px solid rgba(129,97,53,.10);box-shadow:0 5px 22px rgba(74,49,23,.045);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+  .header-inner{min-height:48px}
+  .logo h1{font-size:20px}
+  .logo small{font-size:9px}
+  .logo-img{width:38px;height:38px}
+  .status-badge{font-size:9px;padding:5px 8px}
+  .hero,.chat-fab,.cart-fab{display:none!important}
+  .mokka-ahora{display:block;margin:12px 20px 4px;text-align:center;font-size:12px;line-height:1.45;color:#6f6458}
+  .tasa-nota{display:none}
+  .tasa-strip{margin:0 14px 14px;border-radius:14px;padding:9px 12px;font-size:10px}
+  .cats-nav{position:sticky;top:64px;z-index:90;padding:10px 0;background:rgba(255,253,248,.84);border:0;box-shadow:0 5px 18px rgba(69,48,25,.035);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .cats-scroll{padding:0 14px 3px;gap:8px}
+  .cat-btn{padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(123,91,51,.13);color:#5c4b3b;font-size:11px;box-shadow:0 2px 8px rgba(61,42,22,.035)}
+  .cat-btn.active{background:linear-gradient(135deg,#f8b64e,#e99a25);color:#fff;border-color:transparent;box-shadow:0 5px 13px rgba(229,151,41,.22)}
+  .section{padding:22px 0}
+  .section-head{margin:0 15px 14px}
+  .section-head h3{font-family:inherit;font-size:19px;font-weight:700;color:#30271f}
+  .cat-note{font-size:11px}
+  .promos-scroll{padding:4px 15px 12px;gap:12px}
+  .promo-card{width:min(78vw,300px);border-radius:22px;background:#fff;border:1px solid rgba(137,102,57,.12);box-shadow:0 8px 24px rgba(65,43,21,.055)}
+  .promo-img{height:132px}
+  .promo-body{padding:12px}
+  .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 13px}
+  .product-card{min-width:0;border-radius:23px;background:rgba(255,255,255,.92);border:1px solid rgba(121,91,53,.13);box-shadow:0 7px 22px rgba(65,43,21,.055);transition:transform .18s ease,box-shadow .18s ease}
+  .product-card:active{transform:scale(.975)}
+  .product-img{height:auto;aspect-ratio:1/0.88;background-color:#f5f2ed;background-size:cover;background-position:center;border-radius:19px;margin:7px 7px 0}
+  .star-tag{top:8px;left:8px;padding:5px 7px;border-radius:7px;font-size:9px}
+  .product-body{padding:10px 10px 11px;min-height:85px}
+  .product-body h4{font-size:13px;line-height:1.3;margin-bottom:5px;color:#30271f}
+  .product-desc,.product-ing{display:none}
+  .product-footer{gap:5px;align-items:center}
+  .product-footer .price{font-size:14px;line-height:1.2}
+  .product-footer .price .bs{font-size:9px}
+  .add-btn.view-detail-btn{width:34px;height:34px;min-width:34px;padding:0;border-radius:50%;font-size:0;gap:0;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(229,151,41,.22)}
+  .add-btn.view-detail-btn::after{content:none}
+  .add-btn.view-detail-btn span{font-size:18px;line-height:1;color:#1a120c}
+  .detail-consult-btn.view-detail-btn{width:auto;min-width:0;height:32px;padding:0 9px;font-size:10px;border-radius:18px}
+  .detail-consult-btn.view-detail-btn::after{content:none}
+  .location-section{padding-bottom:28px}
+  .location-grid{padding:0 14px}
+  .footer{padding:22px 0;margin-top:8px}
+  .chat-fab,.cart-fab{display:none!important}
+  .mokka-ai-panel{z-index:950}
+  .mokka-bottom-nav{
+    position:fixed;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;
+    left:12px;right:12px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:220;
+    min-height:68px;padding:7px 7px 6px;border:1px solid rgba(255,255,255,.92);border-radius:24px;
+    background:rgba(255,253,248,.84);box-shadow:0 12px 38px rgba(65,45,24,.16),inset 0 1px 0 rgba(255,255,255,.98);
+    backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%);
+  }
+  .mokka-tab{position:relative;display:flex;min-width:0;height:54px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:17px;background:transparent;color:#51483e;text-decoration:none;font:500 10px/1.1 system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;cursor:pointer}
+  .mokka-tab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .mokka-tab.is-active{color:#e99a25;font-weight:700}
+  .mokka-tab.is-active::before{content:'';position:absolute;inset:1px 7px;background:rgba(242,169,60,.13);border:1px solid rgba(230,157,48,.12);border-radius:15px;z-index:-1}
+  .mokka-tab-count{position:absolute;top:0;right:calc(50% - 25px);min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#c74735;color:#fff;font-size:9px;font-style:normal;display:grid;place-items:center}
+  .mokka-tab-count[hidden]{display:none}
+  .mokka-bottom-nav button:focus-visible,.mokka-bottom-nav a:focus-visible{outline:2px solid #d79a35;outline-offset:2px}
+  .product-modal{z-index:400}
+}
+@media(max-width:370px){
+  .products-grid{gap:9px;padding-inline:10px}
+  .product-body{padding:8px}
+  .product-body h4{font-size:12px}
+  .product-img{margin:6px 6px 0}
+  .mokka-bottom-nav{left:8px;right:8px}
+}
+@media(min-width:761px){
+  .mokka-bottom-nav{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .mokka-tab,.product-card{transition:none!important}
+}
+
+
+/* =========================================================
+   MOKKA CAFÉ · PREMIUM WELCOME / ONBOARDING
+   Warm editorial coffee photography + espresso overlay
+   ========================================================= */
+.mokka-welcome{display:none}
+@media(max-width:760px){
+  .mokka-welcome{
+    position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;justify-content:space-between;
+    min-height:100svh;padding:calc(22px + env(safe-area-inset-top)) 25px calc(24px + env(safe-area-inset-bottom));
+    overflow:hidden;background:#241710;color:#fff;isolation:isolate;
+    transition:opacity .48s ease,visibility .48s ease,transform .55s cubic-bezier(.2,.75,.25,1);
+  }
+  .mokka-welcome.is-leaving{opacity:0;visibility:hidden;transform:scale(1.025);pointer-events:none}
+  .mokka-welcome-photo{position:absolute;inset:0;z-index:-3;background-image:url('../img/cappuccino.jpg');background-size:cover;background-position:center 48%;transform:scale(1.015)}
+  .mokka-welcome-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(24,14,9,.25) 0%,rgba(24,14,9,.04) 35%,rgba(24,14,9,.38) 55%,rgba(24,14,9,.91) 100%)}
+  .mokka-welcome-top{display:flex;align-items:center;gap:11px;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+  .mokka-welcome-top img{width:48px;height:48px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.92);padding:4px;box-shadow:0 5px 18px rgba(0,0,0,.18)}
+  .mokka-welcome-top span{display:grid;gap:3px;font:700 13px/1.1 system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;letter-spacing:2px}
+  .mokka-welcome-top small{font-size:8px;font-weight:500;letter-spacing:2.1px;color:rgba(255,255,255,.78)}
+  .mokka-welcome-copy{width:100%;max-width:480px;margin:0 auto 5px;text-align:left}
+  .mokka-welcome-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:15px;color:#f3c77c;font:600 9px/1 system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;letter-spacing:2px}
+  .mokka-welcome-eyebrow i{width:22px;height:1px;background:#e8b45a}
+  .mokka-welcome-copy h1{margin:0 0 13px;color:#fff;font:700 clamp(39px,11vw,54px)/1.04 system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;letter-spacing:-1.4px;text-shadow:0 3px 22px rgba(0,0,0,.24)}
+  .mokka-welcome-copy h1 em{color:#f2c477;font-weight:700}
+  .mokka-welcome-copy p{max-width:330px;margin:0 0 24px;color:rgba(255,255,255,.84);font:400 13px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif}
+  .mokka-welcome-cta{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0 21px;border:1px solid rgba(255,255,255,.38);border-radius:18px;background:linear-gradient(110deg,#e6a33d,#f6bd63);color:#382619;font:700 13px system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.55);cursor:pointer}
+  .mokka-welcome-cta span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.28);font-size:19px}
+  .mokka-welcome-foot{display:block;margin-top:17px;text-align:center;color:rgba(255,255,255,.58);font:500 8px system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;letter-spacing:2px}
+  body.mokka-welcome-active{overflow:hidden}
+}
+@media(min-width:761px){.mokka-welcome{display:none!important}}
+@media(prefers-reduced-motion:reduce){.mokka-welcome,.mokka-welcome.is-leaving{transition:none}}

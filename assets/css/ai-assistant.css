@@ -1,0 +1,22 @@
+
+/* Mokka Café · panel conversacional translúcido con lenguaje Liquid Glass */
+.mokka-ai-launcher{position:fixed;z-index:900;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:10px 17px 10px 10px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(255,255,255,.68);color:#30271d;box-shadow:0 12px 36px rgba(55,38,18,.18),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+.mokka-ai-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#d9bd80,#98702f);color:#fff;font:600 19px Georgia,serif}
+.mokka-ai-panel{position:fixed;z-index:901;right:20px;bottom:calc(82px + env(safe-area-inset-bottom));width:min(390px,calc(100vw - 28px));height:min(560px,calc(100dvh - 120px));display:none;grid-template-rows:auto 1fr auto auto;overflow:hidden;border:1px solid rgba(255,255,255,.75);border-radius:25px;background:rgba(250,248,243,.83);color:#30271d;box-shadow:0 25px 80px rgba(43,31,16,.24),inset 0 1px 0 #fff;backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%)}
+.mokka-ai-panel.open{display:grid;animation:mokkaAiIn .22s ease-out}
+@keyframes mokkaAiIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+.mokka-ai-head{display:flex;align-items:center;gap:10px;padding:15px;border-bottom:1px solid rgba(151,112,47,.16);background:rgba(255,255,255,.46)}
+.mokka-ai-head>div{display:grid;gap:3px;flex:1}.mokka-ai-head small,.mokka-ai-foot{font-size:11px;color:#817665}
+.mokka-ai-head button{border:0;background:rgba(80,65,43,.08);width:32px;height:32px;border-radius:50%;font-size:24px;color:#6c5c43}
+.mokka-ai-messages{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.mokka-ai-bubble{max-width:88%;padding:11px 13px;border-radius:17px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.mokka-ai-bubble.assistant{align-self:flex-start;background:rgba(255,255,255,.9);border:1px solid rgba(170,136,76,.16)}
+.mokka-ai-bubble.user{align-self:flex-end;background:linear-gradient(135deg,#b89455,#92702f);color:white}
+.mokka-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(151,112,47,.13);background:rgba(255,255,255,.5)}
+.mokka-ai-form input{min-width:0;flex:1;border:1px solid rgba(151,112,47,.18);border-radius:999px;padding:12px 15px;background:rgba(255,255,255,.9);color:#30271d;outline:none}
+.mokka-ai-form button{width:43px;height:43px;border:0;border-radius:50%;background:linear-gradient(145deg,#b89455,#92702f);color:#fff;font-size:22px}
+.mokka-ai-foot{padding:0 15px 12px;text-align:center}
+@media(max-width:520px){.mokka-ai-panel{right:10px;bottom:calc(76px + env(safe-area-inset-bottom));width:calc(100vw - 20px);height:min(68dvh,560px);border-radius:22px}.mokka-ai-launcher{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}}
+
+/* En móvil la pestaña inferior sustituye al acceso flotante duplicado. */
+.mokka-ai-launcher,.mokka-ai-panel{display:none!important}

@@ -1,0 +1,16 @@
+RELÉ DE GEMINI (solo si el hosting bloquea las conexiones salientes)
+
+1. Crea una cuenta gratuita en Cloudflare -> Workers & Pages -> Create -> Worker (plantilla "Hello World").
+2. Pulsa "Edit code", borra todo, pega el contenido de worker.js y despliega (Deploy).
+3. En el Worker: Settings -> Variables and Secrets -> agrega DOS secretos:
+     GEMINI_API_KEY = tu clave de Gemini (idealmente una NUEVA, no la que se compartió en el chat)
+     RELAY_SECRET   = una contraseña larga inventada (ej. 40 letras y números al azar)
+4. Copia la URL del Worker (termina en .workers.dev).
+5. En crm/credenciales.php:
+     'gemini_proxy_url'    => 'https://TU-WORKER.TU-USUARIO.workers.dev',
+     'gemini_proxy_secret' => 'la misma contraseña de RELAY_SECRET',
+   y puedes dejar 'gemini_api_key' => '' (la clave vive solo en Cloudflare).
+6. Abre crm/test_gemini.php -> "Diagnóstico de conexión". La línea "Relé / Worker" debe dar HTTP 200.
+
+Si "Internet general (google.com)" y también "Relé / Worker" fallan, el hosting bloquea TODA conexión
+saliente y hay que cambiar de hosting (o llamar al Worker desde el navegador del cliente).

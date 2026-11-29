@@ -1,0 +1,38 @@
+/* Ventana de pago (usa las variables del tema) */
+.pago-overlay{position:fixed;inset:0;z-index:450;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:pagoFade .2s ease}
+@keyframes pagoFade{from{opacity:0}to{opacity:1}}
+.pago-box{background:var(--bg,#fff);color:var(--text,#222);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);padding:0 0 18px}
+@media(min-width:640px){.pago-overlay{align-items:center}.pago-box{border-radius:22px}}
+.pago-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--border,#ddd);position:sticky;top:0;background:inherit}
+.pago-cab h2{font-family:inherit;font-size:20px;margin:0}
+.pago-x{background:transparent;border:0;font-size:20px;cursor:pointer;color:var(--muted,#666);width:40px;height:40px;border-radius:50%}
+.pago-x:hover{background:rgba(0,0,0,.06)}
+.pago-body{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.pago-resumen{margin:0;font-size:13px;color:var(--muted,#666)}
+.pago-monto{background:var(--card,#f6f1e6);border:1px solid var(--border,#ddd);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.pago-monto-et{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted,#666)}
+.pago-monto-val{font-size:28px;color:var(--accent-text,#85620f)}
+.pago-nota{font-size:12.5px;color:var(--muted,#666)}
+.pago-cuenta{margin:0;font-weight:600;font-size:14px;text-align:center}
+.pago-cuenta.poco{color:#b45309}
+.pago-cuenta.vencida{color:#b91c1c}
+.pago-inst p{margin:0 0 8px}
+.pago-datos{white-space:pre-wrap;font-family:inherit;font-size:14px;background:var(--bg-2,#f3eee3);border-radius:10px;padding:12px;margin:0 0 8px}
+.pago-qr{margin:10px 0 0;text-align:center}
+.pago-qr img{background:#fff;padding:8px;border-radius:10px;border:1px solid var(--border,#ddd);max-width:100%;height:auto}
+.pago-qr figcaption{font-size:12px;color:var(--muted,#666);margin-top:4px}
+.pago-como{margin:0;font-size:13.5px}
+.pago-form{display:flex;flex-direction:column;gap:6px}
+.pago-form label{font-size:13px;font-weight:600}
+.pago-form input{padding:12px 14px;border:1px solid var(--border,#ccc);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit}
+.pago-form input:focus-visible,.pago-btn:focus-visible,.pago-x:focus-visible,.pago-datos:focus-visible{outline:3px solid var(--accent-2,#a47b26);outline-offset:2px}
+.pago-btn{padding:12px 18px;border:0;border-radius:24px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--accent,#c9a13a),var(--gold,#e3b85f));color:var(--on-accent,#1a0f0a)}
+.pago-btn.sec{background:transparent;border:1px solid var(--accent-text,#85620f);color:var(--accent-text,#85620f)}
+.pago-btn:disabled{opacity:.55;cursor:default}
+.pago-estado{margin:0;min-height:1.2em;font-size:13.5px}
+.pago-estado.ok{color:#15803d;font-weight:600}
+.pago-estado.error{color:#b91c1c;font-weight:600}
+@media(prefers-reduced-motion:reduce){.pago-overlay{animation:none}}
+
+/* MOKKA IMMERSIVE PAYMENT OVERRIDES */
+.pago-overlay{background:rgba(8,7,7,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.pago-box{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;background:rgba(29,24,23,.98);color:#f7eee8;border:1px solid rgba(255,238,229,.14);border-radius:25px;box-shadow:0 34px 100px rgba(0,0,0,.65)}.pago-cab{background:rgba(29,24,23,.98);border-bottom-color:rgba(255,238,229,.10)}.pago-cab h2{font-family:inherit;font-weight:700;color:#f7eee8;letter-spacing:-.04em}.pago-monto{background:rgba(255,255,255,.045);border-color:rgba(255,238,229,.12)}.pago-monto-et,.pago-nota,.pago-resumen,.pago-qr figcaption{color:#b8a79e}.pago-monto-val{color:#f2c9b5}.pago-datos{background:rgba(255,255,255,.06);color:#f3e8e1}.pago-form input{background:rgba(255,255,255,.055);border-color:rgba(255,238,229,.14);color:#f7eee8;border-radius:11px}.pago-form input::placeholder{color:#968780}.pago-btn{background:linear-gradient(135deg,#a76e5e,#87574d);color:#fff8f3;border-radius:12px}.pago-btn.sec{background:rgba(255,255,255,.05);border-color:rgba(255,238,229,.17);color:#e9d6cb}

@@ -1,0 +1,177 @@
+/* Mokka Café · escritorio con barra lateral y filas horizontales, como un catálogo musical. */
+.mokka-side{display:none}
+
+.logo-img,.footer-logo,.mokka-side-brand img,.mokka-welcome-top img{
+  object-fit:contain!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+@media(min-width:761px){
+  body{padding-left:232px!important;background:#f5f5f7!important}
+  .mokka-side{
+    display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:180;
+    width:232px;padding:22px 16px 16px;color:#f6efe4;overflow:hidden;
+    background:
+      radial-gradient(130px 170px at 18% 0%, rgba(255,214,140,.42), transparent 72%),
+      radial-gradient(210px 240px at 110% 108%, rgba(214,146,62,.30), transparent 68%),
+      radial-gradient(120px 150px at -10% 72%, rgba(255,255,255,.08), transparent 70%),
+      linear-gradient(185deg, #3a2a22 0%, #1a1410 46%, #120e0c 100%);
+  }
+  .mokka-side::before{
+    content:"";position:absolute;left:-36px;bottom:64px;width:170px;height:170px;pointer-events:none;
+    background:radial-gradient(circle, rgba(237,184,95,.20), transparent 68%);
+  }
+  .mokka-side-brand,.mokka-side-nav,.mokka-side-profile{position:relative;z-index:1}
+  .mokka-side-brand{display:flex;justify-content:center;margin:8px 0 22px}
+  .mokka-side-brand img{
+    width:118px;height:118px;transform:scale(1);transform-origin:center;
+    transition:transform .35s ease;
+    filter:drop-shadow(0 16px 14px rgba(0,0,0,.62)) drop-shadow(0 0 18px rgba(237,184,95,.28))!important;
+  }
+  .mokka-side-brand:hover img,.mokka-side-brand:focus-visible img{transform:scale(1.07)}
+  .mokka-side-nav{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0;overflow-y:auto}
+  .mokka-side-profile{
+    display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:10px;border:0;border-radius:14px;
+    background:rgba(255,255,255,.06);color:#f6efe4;text-align:left;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .mokka-side-profile:hover{background:rgba(255,255,255,.1)}
+  .mokka-profile-avatar{
+    display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;
+    background:linear-gradient(145deg,#edb85f,#a97832);color:#1a120e;font-weight:700;
+  }
+  .mokka-profile-copy{display:grid;min-width:0;gap:2px}
+  .mokka-profile-copy strong{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mokka-profile-copy small{color:rgba(246,239,228,.62);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mokka-side .mokka-tab{
+    position:relative;display:flex;align-items:center;justify-content:flex-start;gap:12px;
+    width:100%;height:42px;padding:0 12px;border:0;border-radius:10px;
+    background:transparent;color:rgba(246,239,228,.72);text-decoration:none;cursor:pointer;
+    font:500 15px/1 system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  }
+  .mokka-side .mokka-tab svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .mokka-side .mokka-tab.is-active{background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+  .mokka-side .mokka-tab.is-active::before{content:none}
+  .mokka-side .mokka-tab-count{
+    position:static;margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+    background:#c74735;color:#fff;font:700 10px/18px system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+    font-style:normal;text-align:center;
+  }
+  .mokka-side .mokka-tab-count[hidden]{display:none}
+  .header{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+  .header .logo{display:none}
+  .header-inner{justify-content:flex-end}
+  .mokka-ahora{display:block;margin:0 28px 8px;text-align:left;font-size:13px;color:#6f6458}
+  .hero,.cats-nav,.chat-fab,.cart-fab,.mokka-ai-launcher{display:none!important}
+  .chat-panel{left:252px}
+  .container{max-width:none;padding:0 28px}
+  .section{padding:18px 0 8px}
+  .shelf-head{display:flex;align-items:center;margin:8px 0 12px}
+  .shelf-head h3{font-size:22px;font-weight:700;letter-spacing:-.03em}
+  .shelf-head h3::after{content:"›";margin-left:8px;font-weight:400;color:#8d8276}
+  .promos-scroll,.products-grid{
+    display:flex!important;flex-wrap:nowrap;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+    scrollbar-width:thin;padding:0 0 14px;margin:0;
+  }
+  .promo-card{
+    display:flex;flex-direction:column;flex:0 0 min(520px,calc(50% - 10px));width:min(520px,calc(50% - 10px));
+    height:auto;border-radius:18px!important;overflow:hidden;scroll-snap-align:start;background:#fff!important;
+  }
+  .promo-img{position:relative;height:248px!important;margin:0;border-radius:0}
+  .promo-body{position:static;padding:14px 16px 16px!important;background:#fff}
+  .promo-body h4{color:#1d1d1f!important;font-size:17px;margin:0 0 4px}
+  .promo-body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 8px;color:#6e6e73!important}
+  .promo-body .price,.promo-body .usd{color:#1d1d1f!important}
+  .promo-body .bs{color:#6e6e73!important}
+  .product-card{flex:0 0 200px;width:200px;min-width:200px;scroll-snap-align:start;border-radius:14px!important}
+  .product-img{height:auto!important;aspect-ratio:1;margin:0!important;border-radius:14px 14px 0 0!important}
+  .product-desc,.product-ing,.products-grid .view-detail-btn{display:none!important}
+  .product-body{padding:10px 12px 12px;min-height:0}
+  .product-body h4{font-size:14px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .product-footer .price{font-size:15px}
+}
+
+@media(max-width:760px){
+  .mokka-side{display:none!important}
+  .hero,.cats-nav,.chat-fab,.cart-fab,.mokka-ai-launcher{display:none!important}
+  .header{
+    background:#161311!important;
+    border-bottom:1px solid rgba(246,239,228,.08)!important;
+    box-shadow:none!important;
+  }
+  .logo h1{color:#f6efe4!important;-webkit-text-fill-color:#f6efe4!important;background:none!important}
+  .logo small{color:rgba(246,239,228,.66)!important}
+  .logo-img{width:48px;height:48px;padding:0;background:transparent!important;border-radius:0!important}
+  .status-badge.open{background:rgba(37,211,102,.16)!important;color:#8ee0b0!important;border-color:rgba(142,224,176,.4)!important}
+  .status-badge.closed{background:rgba(231,76,60,.16)!important;color:#f0a8a0!important;border-color:rgba(240,168,160,.4)!important}
+  .mokka-welcome-top img{width:58px;height:58px;padding:0;border-radius:0;background:transparent!important}
+  .section{padding:8px 0 4px}
+  .shelf-head{margin:4px 16px 10px}
+  .shelf-head h3{font-size:20px;font-weight:700;letter-spacing:-.03em}
+  .shelf-head h3::after{content:"›";margin-left:6px;font-weight:400;color:#8d8276}
+  .promos-scroll,.products-grid{
+    display:flex!important;flex-wrap:nowrap;grid-template-columns:none!important;
+    gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    padding:0 16px 12px!important;margin:0;
+  }
+  .promos-scroll::-webkit-scrollbar,.products-grid::-webkit-scrollbar{display:none}
+  .promo-card{
+    display:flex;flex-direction:column;flex:0 0 min(82vw,340px);width:min(82vw,340px);height:auto;
+    border-radius:18px!important;overflow:hidden;scroll-snap-align:start;background:#fff!important;
+  }
+  .promo-img{position:relative;height:168px!important;margin:0;border-radius:0}
+  .promo-body{position:static;padding:12px 12px 14px!important;background:#fff}
+  .promo-body h4{color:#1d1d1f!important;font-size:15px;margin:0 0 3px}
+  .promo-body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;margin:0 0 6px;color:#6e6e73!important}
+  .promo-body .price,.promo-body .usd{color:#1d1d1f!important}
+  .promo-body .bs{color:#6e6e73!important}
+  .product-card{
+    flex:0 0 168px!important;width:168px!important;min-width:168px!important;
+    scroll-snap-align:start;border-radius:16px!important;
+  }
+  .product-img{height:auto!important;aspect-ratio:1!important;margin:0!important;border-radius:16px 16px 0 0!important}
+  .product-desc,.product-ing,.products-grid .view-detail-btn{display:none!important}
+  .product-body{padding:8px 10px 10px!important;min-height:0!important}
+  .product-body h4{font-size:13px!important;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .product-footer .price{font-size:14px}
+  .footer-logo{background:transparent!important}
+  .mokka-profile-chip{
+    display:grid;place-items:center;width:34px;height:34px;margin-left:auto;border:0;border-radius:50%;
+    background:#f3e6cf;color:#1a120e;font-weight:700;cursor:pointer;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .mokka-side-brand img,.mokka-side-brand:hover img{transition:none;transform:none}
+}
+
+.mokka-profile-layer{
+  position:fixed;inset:0;z-index:480;display:flex;align-items:flex-end;justify-content:center;
+  padding:16px;background:rgba(20,14,10,.48);
+}
+.mokka-profile-layer[hidden]{display:none!important}
+.mokka-profile-card{
+  width:min(420px,100%);max-height:min(92vh,680px);overflow:auto;
+  padding:18px 18px 14px;border-radius:22px;background:#fffdf8;color:#2c241e;
+  box-shadow:0 24px 70px rgba(20,12,8,.35);
+}
+.mokka-profile-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mokka-profile-head h2{margin:0;font-size:20px;letter-spacing:-.03em}
+.mokka-profile-head button{
+  width:32px;height:32px;border:0;border-radius:50%;background:rgba(83,60,39,.08);color:#34231b;cursor:pointer;
+}
+.mokka-profile-lead{margin:8px 0 12px;color:#827466;font-size:13px;line-height:1.45}
+.mokka-profile-error{margin:0 0 8px;color:#9d2c2c;font-size:13px}
+.mokka-profile-form{display:grid;gap:10px}
+.mokka-profile-form.modo-entrar .mokka-field:not([data-modo~="entrar"]){display:none}
+.mokka-profile-form.modo-registro .mokka-field:not([data-modo~="registro"]){display:none}
+.mokka-profile-form.modo-guardar .mokka-field:not([data-modo~="guardar"]){display:none}
+.mokka-field{display:grid;gap:4px;font-size:12px;font-weight:600;color:#51382a}
+.mokka-field input{padding:11px 12px;font-weight:500}
+.mokka-profile-text{border:0;background:transparent;color:#8a642f;font-weight:600;cursor:pointer;padding:4px 0 2px}
+@media(min-width:761px){
+  .mokka-profile-chip{display:none!important}
+  .mokka-profile-layer{align-items:center;padding-left:248px}
+}

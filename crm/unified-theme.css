@@ -1,0 +1,40 @@
+
+/* Mokka Café · CRM / Administración · shared Premium Liquid Experience */
+@import url("../assets/css/mokka-unified.css");
+:root{color-scheme:light}
+html,body{min-height:100%;background:linear-gradient(180deg,#fbf6ec,#fffdf8 50%,#f7f0e5)!important}
+body{
+ max-width:1180px!important;margin:0 auto!important;padding:26px 22px 60px!important;
+ color:#2c241e!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif!important;
+ background-image:radial-gradient(ellipse 55% 35% at 0% 0%,rgba(237,184,95,.16),transparent 70%),linear-gradient(180deg,#fbf6ec,#fffdf8 50%,#f7f0e5)!important;
+}
+h1,h2,h3{font-family:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif!important;color:#34231b!important;letter-spacing:-.025em}
+h1{font-size:clamp(26px,4vw,36px)!important;font-weight:750!important}
+h2{font-size:21px!important;font-weight:700!important}
+p{color:#766b5e!important}
+strong{color:#34231b!important}
+a{color:#93692e!important}
+.nav{padding:0 0 18px!important;border-bottom:1px solid rgba(112,82,47,.15)!important}
+.nav a,.filtros a{
+ min-height:40px!important;padding:9px 15px!important;
+ background:rgba(255,255,255,.76)!important;color:#51382a!important;
+ border:1px solid rgba(112,82,47,.15)!important;border-radius:999px!important;
+}
+.nav a.on,.filtros a.on{background:linear-gradient(135deg,#edb85f,#c99543)!important;color:#34231b!important}
+.mensaje,.crm-stats>div,.crm-empty,.crm-notice{
+ background:rgba(255,253,248,.86)!important;border:1px solid rgba(112,82,47,.15)!important;
+ border-radius:20px!important;box-shadow:0 10px 28px rgba(66,43,23,.07)!important;
+}
+.mensaje p,.crm-empty,.crm-notice{color:#766b5e!important}
+.estado.pendiente{background:rgba(201,149,67,.14)!important;color:#93692e!important}
+textarea,input,select{
+ color:#2c241e!important;background:rgba(255,255,255,.9)!important;
+ border:1px solid rgba(112,82,47,.18)!important;border-radius:13px!important;
+}
+textarea:focus,input:focus,select:focus{border-color:#c99543!important;box-shadow:0 0 0 3px rgba(201,149,67,.13)!important}
+button{
+ background:linear-gradient(135deg,#edb85f,#c99543)!important;color:#34231b!important;
+ border:1px solid rgba(255,255,255,.65)!important;border-radius:999px!important;
+ box-shadow:0 8px 20px rgba(181,125,45,.17)!important;
+}
+@media(max-width:620px){body{padding:18px 14px 40px!important}}
